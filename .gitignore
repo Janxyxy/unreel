@@ -6,3 +6,6 @@ local.properties
 *.iml
 *.apk
 keystore.properties
+
+.env
+signing/
