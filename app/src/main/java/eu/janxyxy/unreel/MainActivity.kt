@@ -13,6 +13,7 @@ import android.text.format.DateFormat
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
+import android.widget.FrameLayout
 import android.widget.Switch
 import android.widget.TextView
 import java.util.Date
@@ -153,7 +154,10 @@ class MainActivity : Activity() {
         val pad = (20 * resources.displayMetrics.density).toInt()
         AlertDialog.Builder(this)
             .setTitle(R.string.report_dialog_title)
-            .setView(input, pad, pad / 2, pad, 0)
+            .setView(FrameLayout(this).apply {
+                setPadding(pad, pad / 2, pad, 0)
+                addView(input)
+            })
             .setPositiveButton(R.string.save) { _, _ -> prefs.reportToken = input.text.toString(); refresh() }
             .setNegativeButton(R.string.cancel, null)
             .show()
