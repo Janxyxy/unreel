@@ -217,6 +217,28 @@
                 style="@style/Value" />
         </LinearLayout>
 
+        <!-- Study alarm -->
+        <TextView
+            style="@style/Section"
+            android:text="@string/section_report" />
+
+        <LinearLayout
+            android:id="@+id/row_report"
+            style="@style/Row">
+
+            <LinearLayout style="@style/RowText">
+
+                <TextView
+                    style="@style/Title"
+                    android:text="@string/report" />
+
+                <TextView
+                    android:id="@+id/report_summary"
+                    style="@style/Summary"
+                    android:text="@string/report_off" />
+            </LinearLayout>
+        </LinearLayout>
+
         <!-- About -->
         <TextView
             style="@style/Section"

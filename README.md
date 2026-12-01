@@ -18,7 +18,11 @@ Unreel is a small Android app that stops you from watching Reels on Instagram. T
 
 Unreel runs as an accessibility service. That lets it see what Instagram has on screen. When a Reel opens, it presses back for you, so the Reel closes before you get pulled in. If you tap the Reels tab at the bottom, it takes you to the Home tab instead.
 
-It only looks at Instagram. It doesn't read your messages or send anything anywhere, and the only thing it saves is how many Reels it blocked.
+It only looks at Instagram. It doesn't read your messages or send anything anywhere, and the only thing it saves is how many Reels it blocked. (On the `vps-events` branch it can send two activity counts to your own server, see below.)
+
+## Study alarm (branch vps-events)
+
+This branch can report two tiny events to your own server: "Instagram in use" (at most once a minute) and "Reel blocked". Nothing else is sent, no content or account data. It is off until you enter a token in **Study alarm > Report to my server**. The server counts the events and, if you scroll too much, sends a full-screen alarm to your phone.
 
 ## Settings
 

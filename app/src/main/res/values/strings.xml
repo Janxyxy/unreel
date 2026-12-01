@@ -30,6 +30,15 @@
     <string name="stat_today">Today</string>
     <string name="stat_total">All time</string>
 
+    <string name="section_report">Study alarm</string>
+    <string name="report">Report to my server</string>
+    <string name="report_off">Off. Tap to set a token.</string>
+    <string name="report_on">On. Sends only "Instagram in use" and "Reel blocked" to %1$s</string>
+    <string name="report_dialog_title">Server token</string>
+    <string name="report_dialog_hint">Token (empty turns reporting off)</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+
     <string name="section_about">About</string>
     <string name="github">Source code on GitHub</string>
     <string name="github_url" translatable="false">github.com/Janxyxy/unreel</string>

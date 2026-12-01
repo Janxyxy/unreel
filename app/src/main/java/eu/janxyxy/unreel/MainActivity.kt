@@ -1,6 +1,7 @@
 package eu.janxyxy.unreel
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.ComponentName
 import android.content.Intent
 import android.net.Uri
@@ -11,6 +12,7 @@ import android.provider.Settings
 import android.text.format.DateFormat
 import android.view.View
 import android.widget.Button
+import android.widget.EditText
 import android.widget.Switch
 import android.widget.TextView
 import java.util.Date
@@ -38,6 +40,7 @@ class MainActivity : Activity() {
     private lateinit var pauseStatus: TextView
     private lateinit var statToday: TextView
     private lateinit var statTotal: TextView
+    private lateinit var reportSummary: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -68,6 +71,7 @@ class MainActivity : Activity() {
         pauseStatus = findViewById(R.id.pause_status)
         statToday = findViewById(R.id.stat_today)
         statTotal = findViewById(R.id.stat_total)
+        reportSummary = findViewById(R.id.report_summary)
 
         serviceButton.setOnClickListener {
             startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
@@ -77,6 +81,8 @@ class MainActivity : Activity() {
         toggleRow(R.id.row_tab, swTab) { prefs.blockTab = it }
         toggleRow(R.id.row_viewer, swViewer) { prefs.blockViewer = it }
         toggleRow(R.id.row_dm, swDm) { prefs.allowDmReels = it }
+
+        findViewById<View>(R.id.row_report).setOnClickListener { editToken() }
 
         findViewById<View>(R.id.row_github).setOnClickListener {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://" + getString(R.string.github_url))))
@@ -131,8 +137,26 @@ class MainActivity : Activity() {
             pauseStatus.setText(R.string.pause_hint)
         }
 
+        reportSummary.text = if (prefs.reportToken.isEmpty()) getString(R.string.report_off)
+        else getString(R.string.report_on, Uri.parse(prefs.reportUrl).host ?: prefs.reportUrl)
+
         statToday.text = prefs.blockedToday.toString()
         statTotal.text = prefs.blockedTotal.toString()
+    }
+
+    private fun editToken() {
+        val input = EditText(this).apply {
+            setText(prefs.reportToken)
+            hint = getString(R.string.report_dialog_hint)
+            isSingleLine = true
+        }
+        val pad = (20 * resources.displayMetrics.density).toInt()
+        AlertDialog.Builder(this)
+            .setTitle(R.string.report_dialog_title)
+            .setView(input, pad, pad / 2, pad, 0)
+            .setPositiveButton(R.string.save) { _, _ -> prefs.reportToken = input.text.toString(); refresh() }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     private fun setRowEnabled(row: View, enabled: Boolean) {

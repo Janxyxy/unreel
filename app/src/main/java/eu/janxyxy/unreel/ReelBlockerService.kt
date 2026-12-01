@@ -47,6 +47,7 @@ class ReelBlockerService : AccessibilityService() {
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
         if (event.packageName?.toString() != IG) return
         if (!::prefs.isInitialized) prefs = Prefs(this)
+        Reporter.active(prefs) // counts Instagram use even while blocking is paused
         if (!prefs.isActive) {
             viewerOrigin = null
             return
@@ -125,6 +126,7 @@ class ReelBlockerService : AccessibilityService() {
         if (!wentHome) performGlobalAction(GLOBAL_ACTION_BACK)
 
         prefs.recordBlock()
+        Reporter.block(prefs)
         Log.d(TAG, "blocked: $reason (home=$wentHome)")
         Toast.makeText(this, R.string.toast_blocked, Toast.LENGTH_SHORT).show()
     }

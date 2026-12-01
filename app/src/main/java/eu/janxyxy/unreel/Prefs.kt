@@ -31,6 +31,15 @@ class Prefs(context: Context) {
         get() = sp.getLong(KEY_PAUSED_UNTIL, 0L)
         set(v) = sp.edit().putLong(KEY_PAUSED_UNTIL, v).apply()
 
+    /** Bearer token for the server that gets activity events. Empty = reporting is off. */
+    var reportToken: String
+        get() = sp.getString(KEY_REPORT_TOKEN, "")!!
+        set(v) = sp.edit().putString(KEY_REPORT_TOKEN, v.trim()).apply()
+
+    var reportUrl: String
+        get() = sp.getString(KEY_REPORT_URL, DEFAULT_REPORT_URL)!!
+        set(v) = sp.edit().putString(KEY_REPORT_URL, v.trim().ifEmpty { DEFAULT_REPORT_URL }).apply()
+
     val isPaused: Boolean get() = System.currentTimeMillis() < pausedUntil
     val isActive: Boolean get() = enabled && !isPaused
 
@@ -58,5 +67,8 @@ class Prefs(context: Context) {
         private const val KEY_TOTAL = "blocked_total"
         private const val KEY_TODAY = "blocked_today"
         private const val KEY_DAY = "blocked_day"
+        private const val KEY_REPORT_TOKEN = "report_token"
+        private const val KEY_REPORT_URL = "report_url"
+        const val DEFAULT_REPORT_URL = "https://study.janxyxy.eu/api/screen/event"
     }
 }
